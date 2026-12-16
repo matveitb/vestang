@@ -75,6 +75,7 @@ class Glue:
             uc.mem_write(obj + 0x2F0, bytes([self.opts.get(off, 0)]))
             self.__dict__.setdefault('objs', {})[obj] = off
         uc.mem_write(0x51FA38, struct.pack('<I', self.newstr(APPDIR)))
+        uc.mem_write(0x51F380, struct.pack('<I', self.form))   # глобальная ссылка на главную форму
 
     def newstr(self, s):
         b = s.encode('cp1251') if isinstance(s, str) else s
